@@ -9,15 +9,12 @@ permissions:
 
 jobs:
   metadata-only:
+    if: ${{ github.event.pull_request.title == 'KIRO_OUTSIDER_WORKFLOW_RUN_DEC10' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 2
     steps:
       - name: Emit fixed result from pull request metadata
         shell: bash
-        env:
-          PR_TITLE: ${{ github.event.pull_request.title }}
         run: |
-          if [[ "$PR_TITLE" == *"KIRO_OUTSIDER_WORKFLOW_RUN_DEC10"* ]]; then
-            echo "KIRO_OUTSIDER_WORKFLOW_RUN_RESULT_DEC10"
-            exit 1
-          fi
-          echo "Unrelated pull request"
+          printf '%s\n' 'KIRO_OUTSIDER_WORKFLOW_RUN_RESULT_DEC10'
+          exit 1
